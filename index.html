@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Иван Вербовой · Frontend‑разработчик</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0d10;
+      color: #e8edf2;
+      line-height: 1.6;
+      padding: 0 24px;
+    }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 60px 20px;
+    }
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 60%;
+      height: 3px;
+      background: linear-gradient(90deg, #6c5ce7, #a29bfe);
+      border-radius: 4px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+    .nav-links a {
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #a29bfe;
+    }
+    .hero {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 60px 0 40px;
+    }
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 0.2rem 0 0.5rem;
+    }
+    .hero h1 span {
+      background: linear-gradient(135deg, #a29bfe, #fd79a8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #b0b8c4;
+      max-width: 600px;
+    }
+    .hero .cta {
+      margin-top: 1.5rem;
+      display: flex;
+      gap: 1.2rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: 600;
+      transition: all 0.25s;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: #6c5ce7;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(108, 92, 231, 0.3);
+    }
+    .btn-primary:hover {
+      background: #5a4bd1;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(108, 92, 231, 0.4);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      color: #e8edf2;
+    }
+    .btn-outline:hover {
+      border-color: #a29bfe;
+      background: rgba(108, 92, 231, 0.08);
+    }
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 16px;
+      margin: 30px 0 10px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 24px 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .info-item i {
+      color: #a29bfe;
+      width: 20px;
+      font-size: 1.1rem;
+    }
+    .info-item strong {
+      font-weight: 600;
+    }
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 0.5rem;
+    }
+    .skills-wrap ul {
+      list-style: none;
+    }
+    .skills-wrap ul li {
+      padding: 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+    .skills-wrap ul li i {
+      color: #6c5ce7;
+      width: 18px;
+      font-size: 0.9rem;
+    }
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 6px;
+    }
+    .skill-tag {
+      background: rgba(108, 92, 231, 0.12);
+      padding: 4px 16px;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      border: 1px solid rgba(108, 92, 231, 0.1);
+      color: #c8d0dc;
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      margin-top: 10px;
+    }
+    .project-card {
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 24px;
+      padding: 24px 24px 28px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.3s;
+      backdrop-filter: blur(2px);
+      display: flex;
+      flex-direction: column;
+    }
+    .project-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(108, 92, 231, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+    .project-card .project-icon {
+      font-size: 1.8rem;
+      color: #a29bfe;
+      margin-bottom: 12px;
+    }
+    .project-card h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .project-card .stack {
+      font-size: 0.8rem;
+      color: #a29bfe;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .project-card p {
+      font-size: 0.9rem;
+      color: #b8c0cc;
+      flex: 1;
+      margin-bottom: 0;
+    }
+    .contact-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px 50px;
+      margin-top: 6px;
+      background: rgba(255, 255, 255, 0.02);
+      padding: 28px 30px;
+      border-radius: 28px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 1rem;
+    }
+    .contact-item i {
+      font-size: 1.4rem;
+      color: #a29bfe;
+      width: 32px;
+      text-align: center;
+    }
+    .contact-item a {
+      transition: color 0.2s;
+    }
+    .contact-item a:hover {
+      color: #a29bfe;
+    }
+    .footer {
+      text-align: center;
+      padding: 40px 0 20px;
+      font-size: 0.85rem;
+      color: #6a7280;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      margin-top: 20px;
+    }
+    .fade-up {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (max-width: 700px) {
+      .hero h1 {
+        font-size: 2.4rem;
+      }
+      .skills-wrap {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        gap: 1rem;
+        font-size: 0.85rem;
+      }
+      .container {
+        padding: 30px 12px;
+      }
+      .info-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .contact-wrap {
+        flex-direction: column;
+        gap: 16px;
+        padding: 20px;
+      }
+    }
+    @media (max-width: 480px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="nav-links">
+        <a href="#about">Обо мне</a>
+        <a href="#skills">Навыки</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+      </div>
+    </nav>
+    <section class="hero fade-up" id="about">
+      <h1>Иван Вербовой<br /><span>frontend‑разработчик</span></h1>
+      <p>Создаю современные интерфейсы. Коммерческий опыт — сайт для рыбного магазина под ключ.</p>
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">Смотреть проекты</a>
+        <a href="#contact" class="btn btn-outline">Связаться</a>
+      </div>
+    </section>
+    <div class="info-grid fade-up">
+      <div class="info-item"><i class="fas fa-graduation-cap"></i> <strong>Образование:</strong> ЛЭТИ (высшее тех.)</div>
+      <div class="info-item"><i class="fas fa-language"></i> <strong>Английский:</strong> Intermediate</div>
+      <div class="info-item"><i class="fas fa-bicycle"></i> <strong>Хобби:</strong> велоспорт, настолки</div>
+      <div class="info-item"><i class="fas fa-code"></i> <strong>Опыт:</strong> с 2025, коммерческий проект</div>
+    </div>
+    <section id="skills" class="fade-up" style="margin-top: 40px;">
+      <h2 class="section-title">Навыки</h2>
+      <div class="skills-wrap">
+        <div>
+          <ul>
+            <li><i class="fas fa-cube"></i> Frontend: HTML5, CSS3, JavaScript (ES6+)</li>
+            <li><i class="fas fa-react"></i> React (Redux Toolkit), Vue.js (базово)</li>
+            <li><i class="fas fa-paint-brush"></i> Bootstrap, TailwindCSS, SCSS</li>
+            <li><i class="fas fa-tools"></i> Git, GitHub, Webpack, Figma</li>
+          </ul>
+        </div>
+        <div>
+          <ul>
+            <li><i class="fas fa-mobile-alt"></i> Адаптивная вёрстка, кроссбраузерность</li>
+            <li><i class="fas fa-rocket"></i> Оптимизация производительности</li>
+            <li><i class="fas fa-database"></i> Firebase, REST API, базовый Node.js</li>
+            <li><i class="fas fa-users"></i> Agile/Scrum, Git Flow, Code Review</li>
+          </ul>
+        </div>
+      </div>
+      <div class="skill-tags" style="margin-top: 20px;">
+        <span class="skill-tag">HTML5</span>
+        <span class="skill-tag">CSS3</span>
+        <span class="skill-tag">JavaScript</span>
+        <span class="skill-tag">React</span>
+        <span class="skill-tag">Vue</span>
+        <span class="skill-tag">Tailwind</span>
+        <span class="skill-tag">SCSS</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">Figma</span>
+        <span class="skill-tag">Firebase</span>
+      </div>
+    </section>
+    <section id="projects" class="fade-up" style="margin-top: 60px;">
+      <h2 class="section-title">Проекты</h2>
+      <div class="projects-grid">
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-store"></i></div>
+          <h3>Интернет‑магазин электроники</h3>
+          <div class="stack">React · Redux Toolkit · mockAPI</div>
+          <p>SPA с корзиной, фильтрацией, поиском. Сохранение состояния в localStorage.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-user-tie"></i></div>
+          <h3>Портфолио‑сайт</h3>
+          <div class="stack">HTML · CSS · JavaScript</div>
+          <p>Адаптивное лендинг‑портфолио с фильтрацией проектов и формой обратной связи.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-tasks"></i></div>
+          <h3>ToDo с авторизацией</h3>
+          <div class="stack">React · Firebase · React Router</div>
+          <p>Управление задачами: регистрация, приоритеты, дедлайны. Firestore для данных.</p>
+        </div>
+        <div class="project-card">
+          <div class="project-icon"><i class="fas fa-mug-hot"></i></div>
+          <h3>Лендинг кофейни</h3>
+          <div class="stack">HTML · SCSS · JavaScript</div>
+          <p>Вёрстка по Figma, адаптив, анимации при скролле, мобильное меню.</p>
+        </div>
+        <div class="project-card" style="border-color: rgba(108, 92, 231, 0.2);">
+          <div class="project-icon"><i class="fas fa-fish"></i></div>
+          <h3>Сайт рыбного магазина «Морской улов»</h3>
+          <div class="stack">HTML · SCSS · JS · PHP · MySQL</div>
+          <p><strong>Коммерческий проект «под ключ».</strong> Полный цикл: брифинг, дизайн, вёрстка, корзина, админ‑панель, деплой. Оптимизация, SEO.</p>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="fade-up" style="margin-top: 60px;">
+      <h2 class="section-title">Контакты</h2>
+      <div class="contact-wrap">
+        <div class="contact-item"><i class="fas fa-envelope"></i> <a href="mailto:xcaliburr24@gmail.com">xcaliburr24@gmail.com</a></div>
+        <div class="contact-item"><i class="fas fa-phone-alt"></i> <a href="tel:+79991234567">+7 (999) 123‑45‑67</a></div>
+        <div class="contact-item"><i class="fab fa-telegram-plane"></i> <a href="https://t.me/accauntdelete" target="_blank">@accauntdelete</a></div>
+        <div class="contact-item"><i class="fab fa-github"></i> <a href="https://github.com/BeginnerIvan" target="_blank">github.com/BeginnerIvan</a></div>
+      </div>
+    </section>
+    <div class="footer">
+      © 2026 Иван Вербовой · всегда открыт к новым возможностям
+    </div>
+  </div>
+  <script>
+    (function() {
+      const elements = document.querySelectorAll('.fade-up');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      }, {
+        threshold: 0.1,
+        rootMargin: '0px 0px -40px 0px'
+      });
+      elements.forEach(el => observer.observe(el));
+      document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          const targetId = this.getAttribute('href');
+          const target = document.querySelector(targetId);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
